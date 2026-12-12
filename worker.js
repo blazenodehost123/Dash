@@ -12,7 +12,7 @@ Be short, friendly and honest. If you do not know something, send them to Discor
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
-    const allowed = env.ALLOWED_ORIGIN || "*";
+    const allowed = env.ALLOWED_ORIGIN || "https://blazenodehost123.github.io/Dash/";
     const cors = {
       "Access-Control-Allow-Origin": allowed,
       "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -37,7 +37,7 @@ export default {
     try {
       const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
         method: "POST",
-        headers: { Authorization: "Bearer " + env.NVIDIA_API_KEY, "Content-Type": "application/json" },
+        headers: { Authorization: "Bearer " + env.NVIDIA_API_KEY, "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": "application/json" },
         body: JSON.stringify({
           model: env.MODEL || "meta/llama-3.1-8b-instruct",
           messages: [{ role: "system", content: SYSTEM }, ...msgs],
